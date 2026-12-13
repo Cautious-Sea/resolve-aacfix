@@ -1,6 +1,4 @@
-# Built payload -- produced by scripts/dev-setup.sh, shipped in release tarballs.
-/vendor/
-/prebuilt/
+# Vendored runtime payload is committed for self-contained clone-and-install.
 
 # Build scratch
 /_ffmpeg/
@@ -11,7 +9,6 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 *.whl
-*.so
 *.o
 
 # Tool build outputs

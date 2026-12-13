@@ -144,11 +144,14 @@ def _e9compile(src, out_bin):
 
 def compile_trampoline():
     """Build vendor/aacadd via e9compile.sh (idempotent).  A no-op when a
-    prebuilt trampoline is supplied (AAC_TRAMPOLINE) -- packaged installs ship
-    the compiled trampoline and don't carry the e9patch build tree."""
+    prebuilt trampoline is supplied (AAC_TRAMPOLINE) or already present in a
+    packaged install that does not carry the e9patch build tree."""
     if PREBUILT_TRAMPOLINE:
         if not os.path.exists(PREBUILT_TRAMPOLINE):
             raise RuntimeError(f"AAC_TRAMPOLINE not found: {PREBUILT_TRAMPOLINE}")
+        return
+    if not os.path.exists(os.path.join(E9DIR, "e9compile.sh")) and \
+            os.path.exists(TRAMPOLINE_BIN):
         return
     _e9compile(TRAMPOLINE_SRC, TRAMPOLINE_BIN)
 
@@ -232,6 +235,8 @@ def build_patch_args(a, mkv_addrs=None, probe_addr=None, mkv=False,
 
 
 def apply(src, out, probe_addr=None, mkv=False, probe_tag=1, probe_reg="r15"):
+    src = os.path.abspath(src)
+    out = os.path.abspath(out)
     buf = open(src, "rb").read()
     em = ElfMap(src)
     a = resolve_addresses(buf, em)                 # raises if a site is missing

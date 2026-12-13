@@ -119,7 +119,7 @@ it both version-independent and self-checking, since the target is derived rathe
 than assumed.
 
 Which register holds the fourcc is the compiler's choice, and it does move
-between point releases: `r15d` up to 21.1, `r12d` in 21.1.1
+between point releases: `r15d` up to 21.1, `r12d` in 21.1.1 through 21.2.1
 (`41 81 fc 33 70 6d 2e`). So the ModRM byte is wildcarded, capstone confirms the
 hit is `cmp r8d..r15d, '.mp3'`, and the register it names is the one handed to
 the trampoline.

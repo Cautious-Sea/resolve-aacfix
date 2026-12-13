@@ -7,14 +7,15 @@ ordinary `.mp4` and `.mov` files import with silent audio. This puts it back —
 without giving anything else up.
 
 ```sh
-tar -xzf resolve-aacfix-*.tar.gz
-cd resolve-aacfix-*
+git clone https://github.com/Cautious-Sea/resolve-aacfix.git
+cd resolve-aacfix
 sudo ./aac-fix install          # close Resolve first
 ./aac-fix status
 ```
 
-Download the tarball from [Releases](../../releases). It needs only `python3` and
-`binutils`; everything else is bundled.
+All dependencies (`e9patch`, trampoline, `capstone`, `pyelftools`, and the
+AAC-enabled FFmpeg libraries) are bundled in this repository. It needs only
+`python3` and `binutils`.
 
 To undo it completely:
 
@@ -58,9 +59,10 @@ Please read these before installing.
 
 - **Studio only.** Built and tested against DaVinci Resolve **Studio**. The free
   version has not been tested at all.
-- **Resolve 21 only.** Validated on 21.0.0, 21.0.3 and 21.0.4; the full
-  end-to-end test was on **21.0.4**. Because sites are located by signature, newer
-  21.x point releases *should* work — but this has not been tested beyond 21.0.4.
+- **Resolve 21 only.** Validated on 21.0.0, 21.0.3, 21.0.4, 21.1.1, and 21.2.1;
+  the full end-to-end test was on **21.0.4**, and signature/binary patching was
+  verified against **21.2.1** (`21.2.1.0007_studio`). Because sites are located by
+  signature, newer 21.x point releases *should* work.
   **If the patcher refuses, or something misbehaves, please [file an
   issue](../../issues)** with your exact Resolve version and the output of
   `./aac-fix status`. A refusal is a broken feature, not a broken install: it

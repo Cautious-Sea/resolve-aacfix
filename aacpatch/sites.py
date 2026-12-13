@@ -79,7 +79,7 @@ SIGNATURES = [
     # GATE 1 -- dispatch.  Anchor on the stable '.mp3' branch: both '.mp3' and
     # 'flac' jump to the same IOAudioFFMPEGCodec handler that AAC must reach.
     #   cmp r15d,'.mp3' ; je <FFmpeg-handler>      (21.0.x - 21.1)
-    #   cmp r12d,'.mp3' ; je <FFmpeg-handler>      (21.1.1)
+    #   cmp r12d,'.mp3' ; je <FFmpeg-handler>      (21.1.1 - 21.2.1)
     # The additive patcher trampolines this site ("if reg=='aac ' goto handler")
     # and reads the handler address from the je at +7.  (Anchoring only on the
     # '.mp3' branch keeps this robust to point releases that reorder the nearby
